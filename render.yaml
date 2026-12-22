@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: savevideofast
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT --workers 2 --threads 4 --timeout 120
+    envVars:
+      - key: SITE_NAME
+        value: SaveVideoFast
+      - key: IG_HANDLE
+        value: sumitsingh_2157
+      - key: RAPIDAPI_HOST
+        value: social-download-all-in-one.p.rapidapi.com
+      - key: RAPIDAPI_ENDPOINT
+        value: https://social-download-all-in-one.p.rapidapi.com/v1/social/autolink
+      - key: RAPIDAPI_METHOD
+        value: POST
