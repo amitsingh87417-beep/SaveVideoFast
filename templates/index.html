@@ -459,6 +459,7 @@
       border-radius: 16px;
       padding: 11px;
       margin-bottom: 14px;
+      scroll-margin-top: 72px;
     }
 
     .sub-grid {
@@ -502,6 +503,7 @@
       padding: 5px 7px 5px 12px;
       margin-bottom: 11px;
       width: 100%;
+      scroll-margin-top: 84px;
     }
 
     .input-box:focus-within {
@@ -1413,7 +1415,11 @@
         b.className = "mode-btn" + (feat.id === chosenMode ? " active" : "");
         b.dataset.mode = feat.id;
         b.innerHTML = `<span>${feat.icon}</span><span>${feat.label}</span>`;
-        b.addEventListener("click", () => selectMode(feat.id));
+        b.addEventListener("click", () => {
+          selectMode(feat.id);
+          const inp = document.querySelector(".input-box");
+          if (inp) inp.scrollIntoView({ behavior: "smooth", block: "center" });
+        });
         subFeatureGrid.appendChild(b);
       });
 
@@ -1455,7 +1461,13 @@
     };
 
     platformBar.querySelectorAll(".plat-btn").forEach(btn => {
-      btn.addEventListener("click", () => selectPlatform(btn.dataset.platform));
+      btn.addEventListener("click", () => {
+        selectPlatform(btn.dataset.platform);
+        const panel = document.querySelector(".subfeatures-panel");
+        if (panel) {
+          setTimeout(() => panel.scrollIntoView({ behavior: "smooth", block: "start" }), 60);
+        }
+      });
     });
 
     function autoDetectPlatform(val) {
