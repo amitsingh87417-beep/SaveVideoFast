@@ -16,7 +16,7 @@ ENV_SITE_URL = os.environ.get("SITE_URL", "").strip().rstrip("/")
 IG_HANDLE = os.environ.get("IG_HANDLE", "sumitsingh_2157").strip().lstrip("@")
 GA_ID = os.environ.get("GA_MEASUREMENT_ID", "").strip()
 
-# Primary All-in-One RapidAPI (YouTube, TikTok, Facebook, X, Pinterest, Instagram)
+# Primary All-in-One RapidAPI (YouTube, TikTok, Facebook, X, Pinterest, Snapchat, Threads, Reddit, LinkedIn, Instagram)
 RAPIDAPI_HOST = os.environ.get(
     "RAPIDAPI_HOST",
     "social-download-all-in-one.p.rapidapi.com"
@@ -40,6 +40,12 @@ IG_RAPIDAPI_ENDPOINT = os.environ.get(
     f"https://{IG_RAPIDAPI_HOST}/convert"
 ).strip()
 
+# Optional Dedicated Snapchat / TikTok @username Backup APIs (same RapidAPI key works if subscribed)
+SNAP_RAPIDAPI_HOST = os.environ.get("SNAP_RAPIDAPI_HOST", "").strip()
+SNAP_RAPIDAPI_ENDPOINT = os.environ.get("SNAP_RAPIDAPI_ENDPOINT", "").strip()
+TIKTOK_RAPIDAPI_HOST = os.environ.get("TIKTOK_RAPIDAPI_HOST", "").strip()
+TIKTOK_RAPIDAPI_ENDPOINT = os.environ.get("TIKTOK_RAPIDAPI_ENDPOINT", "").strip()
+
 def get_site_url():
     """Auto-detects live domain (Render or Custom Domain) if SITE_URL is not manually set."""
     if ENV_SITE_URL:
@@ -57,13 +63,13 @@ SEO_PAGES = {
     "/": {
         "platform": "instagram",
         "mode": "Reels",
-        "title": f"{SITE_NAME} (2027) — Free All-in-One Video, Reels, Story, YouTube & TikTok HD Downloader",
-        "description": f"{SITE_NAME} is the fastest free All-in-One Social Media Downloader. Download Instagram Reels, Stories by @username, HD DP, YouTube 4K/Shorts, TikTok No Watermark, Facebook, X & Pinterest on Mobile, PC & Laptop.",
-        "keywords": f"{SITE_NAME}, SaveVideoFast Downloader, All in One Video Downloader 2027, Instagram Reels Downloader, Instagram Story Viewer, YouTube Shorts Downloader, TikTok No Watermark, Facebook Video Downloader",
+        "title": f"{SITE_NAME} (2027) — Free All-in-One Video, Reels, Story, Snapchat, YouTube & TikTok HD Downloader",
+        "description": f"{SITE_NAME} is the fastest free All-in-One Social Media Downloader. Download Instagram Reels & @Username Stories, Snapchat Stories & Spotlight, YouTube 4K/Shorts, TikTok No Watermark, Facebook, X, Pinterest, Threads, Reddit & LinkedIn.",
+        "keywords": f"{SITE_NAME}, SaveVideoFast Downloader, All in One Video Downloader 2027, Instagram Story Viewer, Snapchat Story Downloader, YouTube Shorts Downloader, TikTok No Watermark, Threads Video Downloader, Reddit Video Downloader",
         "h1_top": "All-in-One ",
         "h1_grad": "Social Media",
         "h1_bottom": "Fast HD Downloader",
-        "subtitle": "Download Instagram Reels & @Username Stories, YouTube 4K/Shorts, TikTok No Watermark, Facebook, X & Pinterest in original HD quality.",
+        "subtitle": "Download Instagram, Snapchat, YouTube 4K/Shorts, TikTok No Watermark, Facebook, X, Pinterest, Threads, Reddit & LinkedIn in original HD.",
         "priority": "1.0"
     },
     "/instagram-downloader": {
@@ -114,53 +120,17 @@ SEO_PAGES = {
         "subtitle": "Enter any public @username or profile link to zoom and download the Profile Picture in original HD.",
         "priority": "0.90"
     },
-    "/video-downloader": {
-        "platform": "instagram",
-        "mode": "Video",
-        "title": f"Instagram & Social Video Downloader HD (2027) | {SITE_NAME}",
-        "description": "Download public social media videos in original Full HD 1080p MP4 format on Android, iOS, Laptop & Desktop.",
-        "keywords": "Video Downloader HD, Save Video MP4, Online HD Video Saver",
-        "h1_top": "Social ",
-        "h1_grad": "Video Downloader",
-        "h1_bottom": "Original HD MP4",
-        "subtitle": "Paste any public video link to download directly to your phone gallery or PC in HD.",
-        "priority": "0.90"
-    },
-    "/photo-downloader": {
-        "platform": "instagram",
-        "mode": "Photo",
-        "title": f"Instagram Photo Downloader HD (2027) — Save Original JPG | {SITE_NAME}",
-        "description": "Download crisp high-resolution Instagram and Pinterest photos in original HD JPG quality for free.",
-        "keywords": "Instagram Photo Downloader, Save HD Photos, IG Image Saver",
-        "h1_top": "HD ",
-        "h1_grad": "Photo Downloader",
-        "h1_bottom": "Original Resolution JPG",
-        "subtitle": "Save single photos in full original resolution with one click.",
-        "priority": "0.85"
-    },
-    "/carousel-downloader": {
-        "platform": "instagram",
-        "mode": "Carousel",
-        "title": f"Instagram Carousel & Album Downloader (2027) | {SITE_NAME}",
-        "description": "Download all photos and videos from multi-slide Instagram Carousel posts in original HD quality.",
-        "keywords": "Instagram Carousel Downloader, IG Album Saver, Multi Slide Downloader",
-        "h1_top": "Instagram ",
-        "h1_grad": "Carousel Downloader",
-        "h1_bottom": "All Photos & Videos",
-        "subtitle": "Paste any multi-slide post link to preview and save every photo and video slide.",
-        "priority": "0.85"
-    },
-    "/highlights-downloader": {
-        "platform": "instagram",
-        "mode": "Highlights",
-        "title": f"Instagram Highlights Downloader HD (2027) | {SITE_NAME}",
-        "description": "Download public Instagram Story Highlights anonymously in Full HD without login.",
-        "keywords": "Instagram Highlights Downloader, Save IG Highlights HD",
-        "h1_top": "Instagram ",
-        "h1_grad": "Highlights",
-        "h1_bottom": "HD Downloader",
-        "subtitle": "Enter a public @username or paste a Highlights link to save in HD.",
-        "priority": "0.85"
+    "/snapchat-downloader": {
+        "platform": "snapchat",
+        "mode": "Snap Story",
+        "title": f"Snapchat Story & Spotlight Downloader HD (2027) — By @Username or Link | {SITE_NAME}",
+        "description": "View and download public Snapchat Stories by @username and save Snapchat Spotlight videos in Full HD MP4 without watermark.",
+        "keywords": "Snapchat Story Downloader, Snapchat Spotlight Downloader, Download Snap Story by Username",
+        "h1_top": "Snapchat ",
+        "h1_grad": "Story & Spotlight",
+        "h1_bottom": "Fast HD Downloader",
+        "subtitle": "Enter any public Snapchat @username or paste a Spotlight / Story link to download in original HD.",
+        "priority": "0.95"
     },
     "/youtube-downloader": {
         "platform": "youtube",
@@ -177,13 +147,13 @@ SEO_PAGES = {
     "/tiktok-downloader": {
         "platform": "tiktok",
         "mode": "No Watermark",
-        "title": f"TikTok Video Downloader Without Watermark HD (2027) | {SITE_NAME}",
-        "description": "Download TikTok videos without watermark in Full HD MP4 and MP3 audio for free on Android, iOS & Desktop.",
-        "keywords": "TikTok Downloader No Watermark, Save TikTok HD, TikTok MP3 Downloader",
+        "title": f"TikTok Video & Story Downloader Without Watermark HD (2027) | {SITE_NAME}",
+        "description": "Download TikTok videos without watermark, TikTok Stories, Slideshows, and MP3 audio for free on Android, iOS & Desktop.",
+        "keywords": "TikTok Downloader No Watermark, TikTok Story Downloader, Save TikTok HD, TikTok MP3 Downloader",
         "h1_top": "TikTok ",
         "h1_grad": "No Watermark",
-        "h1_bottom": "HD Video & MP3 Saver",
-        "subtitle": "Save clean TikTok videos without watermark in original HD quality or extract MP3 audio instantly.",
+        "h1_bottom": "HD Video, Story & MP3",
+        "subtitle": "Save clean TikTok videos without watermark, Stories, Slideshows, or extract MP3 audio instantly.",
         "priority": "0.95"
     },
     "/facebook-downloader": {
@@ -222,6 +192,42 @@ SEO_PAGES = {
         "subtitle": "Paste any Pinterest Pin link to save HD MP4 videos and high-resolution JPG images instantly.",
         "priority": "0.85"
     },
+    "/threads-downloader": {
+        "platform": "threads",
+        "mode": "Threads Video",
+        "title": f"Threads Video & Photo Downloader HD (2027) | {SITE_NAME}",
+        "description": "Download public Meta Threads videos, HD photos, and voice notes directly to your device for free.",
+        "keywords": "Threads Video Downloader, Save Threads Photo HD, Meta Threads Downloader",
+        "h1_top": "Threads ",
+        "h1_grad": "Video & Photo",
+        "h1_bottom": "Fast HD Downloader",
+        "subtitle": "Paste any public Threads post link to save HD videos, photos, and audio in one tap.",
+        "priority": "0.90"
+    },
+    "/reddit-downloader": {
+        "platform": "reddit",
+        "mode": "Reddit Video",
+        "title": f"Reddit Video Downloader With Audio HD (2027) | {SITE_NAME}",
+        "description": "Download Reddit videos with sound in HD MP4, GIFs, and high-res images free on Mobile & PC.",
+        "keywords": "Reddit Video Downloader with Audio, Save Reddit Video HD, Reddit GIF Saver",
+        "h1_top": "Reddit ",
+        "h1_grad": "Video + Audio",
+        "h1_bottom": "HD MP4 Downloader",
+        "subtitle": "Paste any Reddit post link to download HD videos with sound, GIFs, and photos.",
+        "priority": "0.90"
+    },
+    "/linkedin-downloader": {
+        "platform": "linkedin",
+        "mode": "LinkedIn Video",
+        "title": f"LinkedIn Video & Post Media Downloader HD (2027) | {SITE_NAME}",
+        "description": "Download public LinkedIn videos and HD images directly to your phone or computer without login.",
+        "keywords": "LinkedIn Video Downloader, Save LinkedIn Video HD, LinkedIn Post Downloader",
+        "h1_top": "LinkedIn ",
+        "h1_grad": "Video & Media",
+        "h1_bottom": "Fast HD Downloader",
+        "subtitle": "Paste any public LinkedIn post link to save HD videos and images cleanly.",
+        "priority": "0.85"
+    },
     "/audio-mp3": {
         "platform": "instagram",
         "mode": "Audio",
@@ -244,7 +250,7 @@ LEGAL_PAGES = {
         "body": f"""
         <p>At <strong>{SITE_NAME}</strong>, your privacy is our top priority. This Privacy Policy explains how we handle data when you use our free All-in-One Downloader.</p>
         <h3>1. Zero Login &amp; No Media Storage</h3>
-        <p>We never ask for your Instagram, YouTube, TikTok, or Facebook password. We do not store, archive, or log your downloaded videos, photos, or usernames on our servers.</p>
+        <p>We never ask for your Instagram, Snapchat, YouTube, TikTok, or Facebook password. We do not store, archive, or log your downloaded videos, photos, or usernames on our servers.</p>
         <h3>2. Browser LocalStorage</h3>
         <p>Your "Recent Searches" history is stored strictly inside your own device browser (LocalStorage) so you can re-open links quickly, and you can clear it anytime in one tap.</p>
         <h3>3. Contact</h3>
@@ -264,7 +270,7 @@ LEGAL_PAGES = {
         <h3>3. Public Content Only</h3>
         <p>Our service works exclusively with publicly available links and public profiles. We do not bypass private account locks or DRM protections.</p>
         <h3>4. Independent Tool</h3>
-        <p>{SITE_NAME} is an independent web application and is not affiliated with Meta (Instagram/Facebook), Google (YouTube), ByteDance (TikTok), X Corp, or Pinterest.</p>
+        <p>{SITE_NAME} is an independent web application and is not affiliated with Meta (Instagram/Facebook/Threads), Snap Inc., Google (YouTube), ByteDance (TikTok), X Corp, Reddit, LinkedIn, or Pinterest.</p>
         """
     },
     "/disclaimer": {
@@ -283,33 +289,33 @@ LEGAL_PAGES = {
 
 BLOG_POSTS = {
     "how-to-download-instagram-stories-by-username": {
-        "title": f"How to View & Save Instagram Stories by @Username Anonymously (2027) — {SITE_NAME}",
-        "heading": "How to View & Save Instagram Stories by @Username Anonymously",
+        "title": f"How to View & Save Instagram & Snapchat Stories by @Username (2027) — {SITE_NAME}",
+        "heading": "How to View & Save Instagram & Snapchat Stories by @Username",
         "date": "December 2026",
         "read_time": "3 min read",
-        "tag": "Instagram Guide",
-        "summary": "Enter any public @username to view and save HD Stories anonymously with automatic scroll to download.",
+        "tag": "Story Guide",
+        "summary": "Enter any public @username on Instagram or Snapchat to view and save HD Stories anonymously with auto-scroll.",
         "body": f"""
-        <p>Want to check or save a public Instagram Story without appearing in the viewer list? With <strong>{SITE_NAME}</strong>, you don't even need to copy a Story link.</p>
-        <h3>Step 1: Select Instagram &rarr; Story Viewer</h3>
-        <p>Tap the <strong>Instagram</strong> platform button, then tap <strong>Story Viewer</strong> right below it.</p>
+        <p>Want to check or save a public Instagram or Snapchat Story without appearing in the viewer list? With <strong>{SITE_NAME}</strong>, you don't even need to copy a Story link.</p>
+        <h3>Step 1: Pick Instagram or Snapchat &rarr; Story Viewer</h3>
+        <p>Tap the <strong>Instagram</strong> or <strong>Snapchat</strong> platform button, then tap <strong>Story Viewer</strong> right below it.</p>
         <h3>Step 2: Type the @Username</h3>
-        <p>Enter any public Instagram <strong>@username</strong> and press <strong>Download HD</strong>.</p>
+        <p>Enter any public <strong>@username</strong> and press <strong>Download HD</strong>.</p>
         <h3>Step 3: Auto-Scroll &amp; Save</h3>
         <p>The page automatically scrolls straight down to the Story cards so you can preview and save any photo or video in original HD quality.</p>
         """
     },
     "download-tiktok-and-reels-without-watermark": {
-        "title": f"Download TikTok & Instagram Reels in 1080p HD Without Watermark (2027) — {SITE_NAME}",
-        "heading": "Download TikTok & Instagram Reels in 1080p HD Without Watermark",
+        "title": f"Download TikTok, Reels & Snapchat Spotlight Without Watermark (2027) — {SITE_NAME}",
+        "heading": "Download TikTok, Reels & Snapchat Spotlight Without Watermark",
         "date": "December 2026",
         "read_time": "2 min read",
         "tag": "HD Video Guide",
-        "summary": "Save clean, watermark-free MP4 videos from TikTok, Instagram Reels, and YouTube Shorts on any phone or PC.",
+        "summary": "Save clean, watermark-free MP4 videos from TikTok, Instagram Reels, Snapchat Spotlight, and YouTube Shorts on any phone or PC.",
         "body": f"""
         <p>Built-in app download buttons often stamp logos across your video or compress the resolution. Here is how to keep original crisp quality:</p>
         <h3>1. Copy Any Public Video Link</h3>
-        <p>Tap <strong>Share &rarr; Copy Link</strong> on Instagram Reels, TikTok, YouTube Shorts, or Facebook Reels.</p>
+        <p>Tap <strong>Share &rarr; Copy Link</strong> on Instagram Reels, TikTok, Snapchat Spotlight, YouTube Shorts, or Facebook Reels.</p>
         <h3>2. Paste &amp; Auto-Detect</h3>
         <p>Paste the link into <strong>{SITE_NAME}</strong>. Our smart detector automatically switches to the right platform for you.</p>
         <h3>3. One-Tap Direct Download</h3>
@@ -317,18 +323,18 @@ BLOG_POSTS = {
         """
     },
     "all-in-one-youtube-4k-and-mp3-guide": {
-        "title": f"How to Save YouTube Videos in HD & Extract MP3 Audio on Mobile & PC (2027) — {SITE_NAME}",
-        "heading": "How to Save YouTube Videos in HD & Extract MP3 Audio on Mobile & PC",
+        "title": f"How to Save YouTube 4K, Reddit Audio & Threads Videos on Mobile & PC (2027) — {SITE_NAME}",
+        "heading": "How to Save YouTube 4K, Reddit Audio & Threads Videos on Mobile & PC",
         "date": "December 2026",
         "read_time": "3 min read",
-        "tag": "YouTube Guide",
-        "summary": "Switch between 4K/1080p MP4 video and clean MP3 audio formats across Android, iPhone, Windows, and macOS.",
+        "tag": "Multi-Platform Guide",
+        "summary": "Download YouTube 4K/MP3, Reddit videos with sound, Threads HD posts, and LinkedIn videos in one place.",
         "body": f"""
-        <p>Whether you're saving a lecture, tutorial, or music track for offline listening, <strong>{SITE_NAME}</strong> supports both HD video and MP3 audio extraction.</p>
-        <h3>1. Pick YouTube Platform</h3>
-        <p>Tap <strong>YouTube</strong> on the homepage and pick <strong>4K / HD Video</strong>, <strong>Shorts</strong>, or <strong>Audio MP3</strong>.</p>
+        <p>Whether you're saving a YouTube tutorial, a Reddit clip with sound, or a Threads video, <strong>{SITE_NAME}</strong> handles all 10 top platforms in one clean interface.</p>
+        <h3>1. Select Your Platform</h3>
+        <p>Tap <strong>YouTube</strong>, <strong>Reddit</strong>, <strong>Threads</strong>, or <strong>LinkedIn</strong> on the homepage.</p>
         <h3>2. Paste &amp; Choose Quality</h3>
-        <p>Paste your YouTube link and hit <strong>Download HD</strong>. Available resolutions and audio streams appear immediately below.</p>
+        <p>Paste your link and hit <strong>Download HD</strong>. Available resolutions and MP3 audio streams appear immediately below.</p>
         """
     }
 }
@@ -394,8 +400,8 @@ def page_about():
         "updated": "December 2026",
         "body": f"""
         <p><strong>{SITE_NAME}</strong> is a modern, fast, and login-free All-in-One Social Media Downloader built to work seamlessly on Mobile phones, Tablets, Laptops, and Desktop PCs.</p>
-        <h3>Supported Platforms</h3>
-        <p>Download Instagram Reels, Stories (by @username), HD Profile DP, Audio MP3, Highlights, YouTube 4K/Shorts, TikTok (No Watermark), Facebook Videos &amp; Reels, X (Twitter) Videos/GIFs, Pinterest Pins, RuTube, and Likee — all in one clean interface.</p>
+        <h3>Top 10+ Supported Platforms</h3>
+        <p>Download Instagram (Reels, @Username Stories, HD DP, MP3), Snapchat (Stories &amp; Spotlight), YouTube (4K/Shorts/MP3), TikTok (No Watermark, Stories, MP3), Facebook (Videos &amp; Reels), X (Twitter), Pinterest, Threads, Reddit (with Audio), and LinkedIn — all in one clean interface.</p>
         <h3>Follow Our Official Instagram</h3>
         <p>Stay updated with new features and tips by following <a href="https://www.instagram.com/{IG_HANDLE}/" target="_blank" rel="noopener" style="color:#ec4899; font-weight:700;">@{IG_HANDLE}</a> on Instagram.</p>
         <h3>Our Other Free Platforms</h3>
@@ -689,11 +695,17 @@ def fetch_media():
     is_username_input = False
     clean_input = user_input
     if not user_input.startswith(("http://", "https://")):
-        clean_user = re.sub(r"[^a-zA-Z0-9._]", "", user_input.lstrip("@").strip("/"))
+        clean_user = re.sub(r"[^a-zA-Z0-9._-]", "", user_input.lstrip("@").strip("/"))
         if not clean_user:
             return jsonify({"success": False, "error": "Valid link ya public @username enter karein."}), 400
         is_username_input = True
-        if mode.lower() in ("story", "story viewer", "stories"):
+        if platform == "snapchat":
+            clean_input = f"https://www.snapchat.com/add/{clean_user}"
+        elif platform == "tiktok":
+            clean_input = f"https://www.tiktok.com/@{clean_user}"
+        elif platform == "youtube":
+            clean_input = f"https://www.youtube.com/@{clean_user}"
+        elif mode.lower() in ("story", "story viewer", "stories"):
             clean_input = f"https://www.instagram.com/stories/{clean_user}/"
         else:
             clean_input = f"https://www.instagram.com/{clean_user}/"
@@ -707,7 +719,8 @@ def fetch_media():
         if res_json2:
             media_list = extract_media_items(res_json2, mode=mode, platform="twitter")
 
-    if not media_list and (platform == "instagram" or is_username_input or "instagram.com" in clean_input.lower()):
+    # Dedicated Instagram @username / Story Backup API
+    if not media_list and (platform == "instagram" or "instagram.com" in clean_input.lower()):
         ig_keys = get_api_keys("IG_RAPIDAPI_KEY") or api_keys
         if IG_RAPIDAPI_HOST and IG_RAPIDAPI_HOST != RAPIDAPI_HOST:
             ig_json, ig_err = call_rapidapi(IG_RAPIDAPI_ENDPOINT, IG_RAPIDAPI_HOST, ig_keys, clean_input, "GET")
@@ -715,6 +728,18 @@ def fetch_media():
                 media_list = extract_media_items(ig_json, mode=mode, platform="instagram")
             elif ig_err and not last_error:
                 last_error = ig_err
+
+    # Optional Dedicated Snapchat @username Backup API
+    if not media_list and platform == "snapchat" and SNAP_RAPIDAPI_HOST and SNAP_RAPIDAPI_ENDPOINT:
+        snap_json, _ = call_rapidapi(SNAP_RAPIDAPI_ENDPOINT, SNAP_RAPIDAPI_HOST, api_keys, clean_input, "GET")
+        if snap_json:
+            media_list = extract_media_items(snap_json, mode=mode, platform="snapchat")
+
+    # Optional Dedicated TikTok @username Backup API
+    if not media_list and platform == "tiktok" and TIKTOK_RAPIDAPI_HOST and TIKTOK_RAPIDAPI_ENDPOINT:
+        tt_json, _ = call_rapidapi(TIKTOK_RAPIDAPI_ENDPOINT, TIKTOK_RAPIDAPI_HOST, api_keys, clean_input, "GET")
+        if tt_json:
+            media_list = extract_media_items(tt_json, mode=mode, platform="tiktok")
 
     if media_list:
         return jsonify({
