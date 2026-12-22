@@ -1,0 +1,1581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>{{ page.title }}</title>
+  <meta name="description" content="{{ page.description }}" />
+  <meta name="keywords" content="{{ page.keywords }}" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="{{ canonical_url }}" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="{{ site_name }}" />
+  <meta property="og:title" content="{{ page.title }}" />
+  <meta property="og:description" content="{{ page.description }}" />
+  <meta property="og:url" content="{{ canonical_url }}" />
+  <meta property="og:image" content="{{ site_url }}/static/favicon-512x512.png" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="{{ page.title }}" />
+  <meta name="twitter:description" content="{{ page.description }}" />
+  <meta name="twitter:image" content="{{ site_url }}/static/favicon-512x512.png" />
+
+  <!-- Complete Web Icon & PWA Pack -->
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/static/favicon-48x48.png" />
+  <link rel="icon" type="image/png" sizes="96x96" href="/static/favicon-96x96.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/static/favicon-192x192.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="/static/favicon-512x512.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta name="theme-color" content="#05070e" />
+
+  {% if ga_id %}
+  <script async src="https://www.googletagmanager.com/gtag/js?id={{ ga_id }}"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', '{{ ga_id }}');
+  </script>
+  {% endif %}
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "{{ site_name }}",
+    "url": "{{ canonical_url }}",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Android, iOS, Windows, macOS, Linux",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "{{ page.description }}"
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #05070e;
+      --surface: #0f1424;
+      --surface-soft: rgba(15, 20, 36, 0.85);
+      --border: rgba(255, 255, 255, 0.1);
+      --border-strong: rgba(255, 255, 255, 0.22);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --cyan: #38bdf8;
+      --pink: #ec4899;
+      --grad: linear-gradient(135deg, #38bdf8 0%, #a855f7 50%, #ec4899 100%);
+      --grad-btn: linear-gradient(90deg, #ec4899 0%, #a855f7 48%, #38bdf8 100%);
+      --grad-ig: linear-gradient(135deg, #f97316 0%, #ec4899 50%, #8b5cf6 100%);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+      position: relative;
+    }
+
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+      mask-image: radial-gradient(ellipse at 50% 18%, black 35%, transparent 82%);
+      -webkit-mask-image: radial-gradient(ellipse at 50% 18%, black 35%, transparent 82%);
+    }
+
+    .bg-glow {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(520px circle at 12% 8%, rgba(56, 189, 248, 0.18), transparent 55%),
+        radial-gradient(500px circle at 88% 16%, rgba(236, 72, 153, 0.2), transparent 55%),
+        radial-gradient(460px circle at 50% 90%, rgba(168, 85, 247, 0.14), transparent 60%);
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 70;
+      width: 100%;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      background: rgba(5, 7, 14, 0.88);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      text-decoration: none;
+      min-width: 0;
+    }
+
+    .brand img {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      flex-shrink: 0;
+      box-shadow: 0 4px 14px rgba(168, 85, 247, 0.35);
+    }
+
+    .brand-text {
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .brand-text span {
+      background: var(--grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .desktop-nav {
+      display: none;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .desktop-nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 7px 11px;
+      border-radius: 10px;
+      transition: 0.2s;
+    }
+
+    .desktop-nav a:hover,
+    .desktop-nav a.active {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .lang-btn {
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .lang-btn:hover { border-color: var(--cyan); }
+
+    .menu-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      cursor: pointer;
+    }
+
+    .menu-btn span {
+      width: 19px;
+      height: 2px;
+      background: var(--text);
+      border-radius: 2px;
+      transition: 0.2s;
+    }
+
+    /* Mobile Drawer */
+    .mobile-drawer {
+      display: none;
+      position: fixed;
+      inset: 61px 0 0 0;
+      z-index: 65;
+      background: rgba(5, 7, 14, 0.98);
+      backdrop-filter: blur(20px);
+      padding: 18px 16px 40px;
+      overflow-y: auto;
+    }
+
+    .mobile-drawer.open { display: block; }
+
+    .drawer-title {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--cyan);
+      margin: 14px 0 8px;
+      font-weight: 700;
+    }
+
+    .drawer-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+    }
+
+    .drawer-link {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 11px 12px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .install-btn-full {
+      width: 100%;
+      margin-top: 16px;
+      padding: 13px 16px;
+      border: none;
+      border-radius: 14px;
+      background: var(--grad-btn);
+      color: #ffffff;
+      font-size: 0.96rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 8px 24px rgba(168, 85, 247, 0.3);
+    }
+
+    .ig-follow-drawer {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      margin-top: 10px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      background: var(--grad-ig);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.94rem;
+      font-weight: 800;
+    }
+
+    /* Main Container */
+    main {
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 20px 14px 56px;
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      margin-bottom: 20px;
+      width: 100%;
+    }
+
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(15, 20, 36, 0.92);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: var(--text);
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      max-width: 100%;
+    }
+
+    h1 {
+      font-size: clamp(1.75rem, 5.5vw, 3rem);
+      font-weight: 900;
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      margin-bottom: 10px;
+    }
+
+    .grad-text {
+      background: var(--grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle {
+      max-width: 660px;
+      margin: 0 auto;
+      color: var(--muted);
+      font-size: clamp(0.92rem, 2.2vw, 1.05rem);
+    }
+
+    /* Downloader Card */
+    .tool-card {
+      width: 100%;
+      max-width: 820px;
+      margin: 0 auto 22px;
+      background: var(--surface-soft);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: 22px;
+      padding: 16px;
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.52);
+      backdrop-filter: blur(16px);
+    }
+
+    .step-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--cyan);
+      margin-bottom: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .platform-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .plat-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 8px;
+      border-radius: 13px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text);
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      min-width: 0;
+    }
+
+    .plat-btn:hover {
+      border-color: var(--border-strong);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .plat-btn.active {
+      background: var(--grad);
+      border-color: transparent;
+      color: #ffffff;
+      box-shadow: 0 6px 18px rgba(168, 85, 247, 0.35);
+    }
+
+    .subfeatures-panel {
+      background: rgba(5, 7, 14, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 11px;
+      margin-bottom: 14px;
+    }
+
+    .sub-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .mode-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 8px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.18s;
+      min-width: 0;
+    }
+
+    .mode-btn.active {
+      background: var(--grad-btn);
+      border-color: transparent;
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(168, 85, 247, 0.35);
+    }
+
+    /* Input Area */
+    .input-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #070a14;
+      border: 2px solid rgba(56, 189, 248, 0.45);
+      border-radius: 15px;
+      padding: 5px 7px 5px 12px;
+      margin-bottom: 11px;
+      width: 100%;
+    }
+
+    .input-box:focus-within {
+      border-color: var(--pink);
+      box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.18);
+    }
+
+    .input-box input {
+      flex: 1;
+      min-width: 0;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text);
+      font-size: 0.98rem;
+      padding: 9px 0;
+    }
+
+    .input-box input::placeholder { color: #64748b; }
+
+    .paste-btn {
+      padding: 9px 13px;
+      border-radius: 11px;
+      border: 1px solid var(--border-strong);
+      background: #172036;
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .dl-submit {
+      width: 100%;
+      padding: 14px 18px;
+      border: none;
+      border-radius: 15px;
+      background: var(--grad-btn);
+      color: #ffffff;
+      font-size: 1.06rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(236, 72, 153, 0.32);
+      transition: transform 0.15s, opacity 0.2s;
+    }
+
+    .dl-submit:hover { opacity: 0.95; }
+    .dl-submit:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .helper-row {
+      margin-top: 11px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .trust-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 7px;
+      margin-top: 12px;
+    }
+
+    .trust-pill {
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: #cbd5e1;
+    }
+
+    /* Official Instagram Creator Follow Banner */
+    .creator-banner {
+      width: 100%;
+      max-width: 820px;
+      margin: 0 auto 24px;
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(249, 115, 22, 0.14), rgba(236, 72, 153, 0.16), rgba(139, 92, 246, 0.16));
+      border: 1px solid rgba(236, 72, 153, 0.4);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .creator-info {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .creator-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--grad-ig);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      flex-shrink: 0;
+    }
+
+    .creator-text strong {
+      display: block;
+      font-size: 0.96rem;
+      color: var(--text);
+    }
+
+    .creator-text span {
+      font-size: 0.82rem;
+      color: #cbd5e1;
+    }
+
+    .creator-btn {
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: var(--grad-ig);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 800;
+      white-space: nowrap;
+      box-shadow: 0 6px 18px rgba(236, 72, 153, 0.32);
+    }
+
+    /* Results Area */
+    #resultAnchor {
+      scroll-margin-top: 74px;
+      width: 100%;
+      max-width: 820px;
+      margin: 0 auto 24px;
+    }
+
+    .loader-box {
+      display: none;
+      text-align: center;
+      padding: 26px 16px;
+      border-radius: 18px;
+      background: var(--surface);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      margin-bottom: 14px;
+    }
+
+    .spinner {
+      width: 40px;
+      height: 40px;
+      border: 4px solid rgba(255,255,255,0.12);
+      border-top-color: var(--pink);
+      border-right-color: var(--cyan);
+      border-radius: 50%;
+      margin: 0 auto 10px;
+      animation: spin 0.75s linear infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .error-box {
+      display: none;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      color: #fecaca;
+      font-size: 0.92rem;
+      margin-bottom: 14px;
+      word-break: break-word;
+    }
+
+    .results-header {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      padding: 10px 14px;
+      border-radius: 13px;
+      background: rgba(34, 197, 94, 0.12);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      color: #86efac;
+      font-weight: 800;
+      font-size: 0.96rem;
+    }
+
+    .results-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      width: 100%;
+    }
+
+    .media-card {
+      width: 100%;
+      min-width: 0;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      padding: 14px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+    }
+
+    .media-preview {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #070a14;
+      min-height: 200px;
+      max-height: 400px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+
+    .media-preview img,
+    .media-preview video {
+      width: 100%;
+      max-height: 400px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .media-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(5, 7, 14, 0.88);
+      border: 1px solid var(--border-strong);
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .media-title {
+      font-size: 0.88rem;
+      color: #cbd5e1;
+      margin-bottom: 10px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .btn-download-main {
+      display: block;
+      width: 100%;
+      text-align: center;
+      text-decoration: none;
+      padding: 13px 16px;
+      border-radius: 14px;
+      background: var(--grad-btn);
+      color: #ffffff;
+      font-size: 1.02rem;
+      font-weight: 800;
+      margin-bottom: 9px;
+    }
+
+    .card-actions {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+    }
+
+    .act-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 9px 6px;
+      border-radius: 11px;
+      border: 1px solid var(--border-strong);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Recent History */
+    .recent-box {
+      display: none;
+      width: 100%;
+      max-width: 820px;
+      margin: 0 auto 24px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 13px 14px;
+    }
+
+    .recent-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 9px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--cyan);
+    }
+
+    .recent-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .recent-chip {
+      padding: 6px 11px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.8rem;
+      cursor: pointer;
+      max-width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Info Sections */
+    .section { margin-top: 34px; width: 100%; }
+
+    .section-title {
+      font-size: 1.38rem;
+      font-weight: 800;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .feature-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .f-card, .blog-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      text-decoration: none;
+      display: block;
+    }
+
+    .f-card h3, .blog-card h3 {
+      font-size: 1rem;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .f-card p, .blog-card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .blog-tag {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--cyan);
+      margin-bottom: 5px;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      background: rgba(5, 7, 14, 0.92);
+      padding: 28px 14px 36px;
+      margin-top: 44px;
+      width: 100%;
+    }
+
+    .footer-wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px 16px;
+      margin: 12px 0 16px;
+    }
+
+    .footer-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    .footer-links a:hover { color: var(--text); }
+
+    .copy-note { color: #64748b; font-size: 0.8rem; }
+
+    .top-btn {
+      position: fixed;
+      right: 14px;
+      bottom: 18px;
+      z-index: 60;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Tablet & Desktop Enhancements */
+    @media (min-width: 768px) {
+      .desktop-nav { display: flex; }
+      .menu-btn { display: none; }
+      .tool-card { padding: 24px; }
+      .platform-grid { grid-template-columns: repeat(4, 1fr); }
+      .sub-grid { grid-template-columns: repeat(4, 1fr); }
+      .results-grid.multi { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <div class="bg-glow"></div>
+
+  <header>
+    <div class="nav-wrap">
+      <a href="/" class="brand">
+        <img src="/static/favicon-96x96.png" alt="{{ site_name }} Icon" width="36" height="36" />
+        <div class="brand-text">{{ site_name }}</div>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Main Navigation">
+        <a href="/instagram-downloader" class="{{ 'active' if current_path in ('/instagram-downloader','/reels-downloader','/story-saver') else '' }}">Instagram</a>
+        <a href="/youtube-downloader" class="{{ 'active' if current_path == '/youtube-downloader' else '' }}">YouTube</a>
+        <a href="/tiktok-downloader" class="{{ 'active' if current_path == '/tiktok-downloader' else '' }}">TikTok</a>
+        <a href="/facebook-downloader" class="{{ 'active' if current_path == '/facebook-downloader' else '' }}">Facebook</a>
+        <a href="/twitter-downloader" class="{{ 'active' if current_path == '/twitter-downloader' else '' }}">X / Twitter</a>
+        <a href="/pinterest-downloader" class="{{ 'active' if current_path == '/pinterest-downloader' else '' }}">Pinterest</a>
+        <a href="https://www.instagram.com/{{ ig_handle }}/" target="_blank" rel="noopener" style="color:#ec4899;">@{{ ig_handle }}</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="lang-btn" id="langToggle" aria-label="Switch Language">हिंदी</button>
+        <button type="button" class="menu-btn" id="menuToggle" aria-label="Open Menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile 3-Line Menu Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer">
+    <div class="drawer-title" data-i18n="allPlatforms">All Platforms</div>
+    <div class="drawer-grid">
+      <a class="drawer-link" href="/instagram-downloader">📸 Instagram All</a>
+      <a class="drawer-link" href="/story-saver">⭕ Story Viewer</a>
+      <a class="drawer-link" href="/reels-downloader">🎬 Reels HD</a>
+      <a class="drawer-link" href="/hd-dp-downloader">👤 HD DP Saver</a>
+      <a class="drawer-link" href="/youtube-downloader">▶️ YouTube 4K</a>
+      <a class="drawer-link" href="/tiktok-downloader">🎵 TikTok HD</a>
+      <a class="drawer-link" href="/facebook-downloader">📘 Facebook HD</a>
+      <a class="drawer-link" href="/twitter-downloader">𝕏 X / Twitter</a>
+      <a class="drawer-link" href="/pinterest-downloader">📌 Pinterest</a>
+      <a class="drawer-link" href="/audio-mp3">🎧 Audio MP3</a>
+    </div>
+
+    <button type="button" class="install-btn-full" id="installAppBtn">📲 Install {{ site_name }} App</button>
+
+    <a class="ig-follow-drawer" href="https://www.instagram.com/{{ ig_handle }}/" target="_blank" rel="noopener">
+      📸 Follow @{{ ig_handle }} on Instagram
+    </a>
+
+    <div class="drawer-title" data-i18n="pagesSupport">Pages &amp; Support</div>
+    <div class="drawer-grid">
+      <a class="drawer-link" href="/about">ℹ️ About Us</a>
+      <a class="drawer-link" href="/contact">📩 Contact</a>
+      <a class="drawer-link" href="/privacy-policy">🔒 Privacy</a>
+      <a class="drawer-link" href="/terms">📄 Terms</a>
+    </div>
+  </div>
+
+  <main>
+    <section class="hero">
+      <div class="pill-badge" data-i18n="heroBadge">⚡ 100% Free • Full HD / 4K • No Watermark • No Login</div>
+      <h1 id="heroH1">{{ page.h1_top }}<span class="grad-text">{{ page.h1_grad }}</span><br/>{{ page.h1_bottom }}</h1>
+      <p class="subtitle" id="heroSub">{{ page.subtitle }}</p>
+    </section>
+
+    <!-- Multi-Platform Downloader Card -->
+    <section class="tool-card">
+      <div class="step-label">
+        <span data-i18n="step1">1. Select Platform</span>
+        <span id="activePlatformTag" style="color:#ec4899;">Instagram</span>
+      </div>
+
+      <div class="platform-grid" id="platformBar">
+        <button type="button" class="plat-btn" data-platform="instagram">📸 Instagram</button>
+        <button type="button" class="plat-btn" data-platform="youtube">▶️ YouTube</button>
+        <button type="button" class="plat-btn" data-platform="tiktok">🎵 TikTok</button>
+        <button type="button" class="plat-btn" data-platform="facebook">📘 Facebook</button>
+        <button type="button" class="plat-btn" data-platform="twitter">𝕏 X / Twitter</button>
+        <button type="button" class="plat-btn" data-platform="pinterest">📌 Pinterest</button>
+        <button type="button" class="plat-btn" data-platform="other">🌐 More Apps</button>
+      </div>
+
+      <div class="subfeatures-panel">
+        <div class="step-label" style="margin-bottom:8px;">
+          <span id="subFeatureHeading">2. Choose Instagram Feature</span>
+          <span id="activeModeTag" style="color:#38bdf8;">Reels</span>
+        </div>
+        <div class="sub-grid" id="subFeatureGrid"></div>
+      </div>
+
+      <div class="input-box">
+        <input
+          type="text"
+          id="urlInput"
+          placeholder="Paste link or enter public @username..."
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <button type="button" class="paste-btn" id="pasteBtn" data-i18n="paste">Paste</button>
+      </div>
+
+      <button type="button" class="dl-submit" id="downloadBtn" data-i18n="downloadBtn">Download HD ↓</button>
+
+      <div class="helper-row">
+        <span id="modeHint">Paste any public link or type @username for Stories &amp; DP.</span>
+        <button type="button" id="shareBtn" class="paste-btn" style="padding:6px 11px; font-size:0.78rem;">📤 Share</button>
+      </div>
+
+      <div class="trust-pills">
+        <span class="trust-pill">🕵️ 100% Anonymous</span>
+        <span class="trust-pill">✓ No Login</span>
+        <span class="trust-pill">⚡ Auto-Scroll</span>
+        <span class="trust-pill">📱 Mobile &amp; PC</span>
+      </div>
+    </section>
+
+    <!-- Official Instagram Follow Card -->
+    <section class="creator-banner">
+      <div class="creator-info">
+        <div class="creator-badge">📸</div>
+        <div class="creator-text">
+          <strong data-i18n="followTitle">Follow @{{ ig_handle }} on Instagram</strong>
+          <span data-i18n="followSub">Support {{ site_name }} &amp; get latest updates, tips &amp; new tools!</span>
+        </div>
+      </div>
+      <a class="creator-btn" href="https://www.instagram.com/{{ ig_handle }}/" target="_blank" rel="noopener" data-i18n="followBtn">Follow Now ↗</a>
+    </section>
+
+    <!-- Auto-Scroll Results Anchor -->
+    <section id="resultAnchor">
+      <div class="loader-box" id="loaderBox">
+        <div class="spinner"></div>
+        <div id="loaderText" style="font-weight:700; color:#f8fafc;">Fetching HD Media...</div>
+        <div style="font-size:0.82rem; color:#94a3b8; margin-top:4px;" data-i18n="loaderWait">Please wait a few seconds while we unlock direct HD links.</div>
+      </div>
+
+      <div class="error-box" id="errorBox"></div>
+
+      <div class="results-header" id="resultsHeader">
+        <span id="resultsCountText">✅ 1 HD File Ready</span>
+        <button type="button" id="clearResBtn" class="paste-btn" style="padding:5px 10px; font-size:0.76rem;">Clear</button>
+      </div>
+
+      <div class="results-grid" id="resultsGrid"></div>
+    </section>
+
+    <!-- Local Recent Downloads -->
+    <section class="recent-box" id="recentBox">
+      <div class="recent-head">
+        <span data-i18n="recentTitle">🕒 Recent Searches (Saved on your device)</span>
+        <button type="button" id="clearHistoryBtn" style="background:none; border:none; color:#94a3b8; cursor:pointer; font-size:0.8rem;">Clear All</button>
+      </div>
+      <div class="recent-list" id="recentList"></div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="section">
+      <h2 class="section-title"><span data-i18n="whyTitle">Why Choose</span> <span class="grad-text">{{ site_name }}</span>?</h2>
+      <div class="feature-cards">
+        <div class="f-card">
+          <h3>🎯 Platform-Smart Menus</h3>
+          <p>Click Instagram, YouTube, TikTok, Facebook, X, or Pinterest to instantly open dedicated tools like Story Viewer, Reels HD, Shorts, and MP3 Audio.</p>
+        </div>
+        <div class="f-card">
+          <h3>👤 @Username Story Viewer</h3>
+          <p>Just type a public @username in Instagram Story Viewer or HD DP mode — no link required, 100% anonymous, and auto-scrolls straight to download.</p>
+        </div>
+        <div class="f-card">
+          <h3>⚡ Direct HD Proxy Download</h3>
+          <p>Downloads stream directly to your Android, iPhone, Laptop, or Desktop PC in original 1080p/4K MP4, JPG, or MP3 without watermarks.</p>
+        </div>
+        <div class="f-card">
+          <h3>📲 Installable Web App</h3>
+          <p>Install {{ site_name }} directly on your phone home screen for one-tap access anytime, with English &amp; Hindi language support.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Helpful Guides -->
+    <section class="section">
+      <h2 class="section-title" data-i18n="guidesTitle">Quick Guides &amp; Tips</h2>
+      <div class="feature-cards">
+        {% for slug, post in blogs.items() %}
+        <a class="blog-card" href="/blog/{{ slug }}">
+          <span class="blog-tag">{{ post.tag }} • {{ post.read_time }}</span>
+          <h3>{{ post.heading }}</h3>
+          <p>{{ post.summary }}</p>
+        </a>
+        {% endfor %}
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-wrap">
+      <div style="display:inline-flex; align-items:center; gap:8px; margin-bottom:8px;">
+        <img src="/static/favicon-48x48.png" alt="{{ site_name }}" width="26" height="26" style="border-radius:7px;" />
+        <strong>{{ site_name }}</strong>
+      </div>
+      <div style="margin:8px 0 12px;">
+        <a href="https://www.instagram.com/{{ ig_handle }}/" target="_blank" rel="noopener" class="creator-btn" style="display:inline-block; padding:8px 16px; font-size:0.84rem;">
+          📸 Follow @{{ ig_handle }}
+        </a>
+      </div>
+      <div class="footer-links">
+        <a href="/instagram-downloader">Instagram</a>
+        <a href="/story-saver">Story Saver</a>
+        <a href="/youtube-downloader">YouTube</a>
+        <a href="/tiktok-downloader">TikTok</a>
+        <a href="/facebook-downloader">Facebook</a>
+        <a href="/twitter-downloader">X / Twitter</a>
+        <a href="/pinterest-downloader">Pinterest</a>
+        <a href="/audio-mp3">Audio MP3</a>
+      </div>
+      <div class="footer-links">
+        <a href="/about">About Us</a>
+        <a href="/contact">Contact</a>
+        <a href="/privacy-policy">Privacy Policy</a>
+        <a href="/terms">Terms</a>
+        <a href="/disclaimer">DMCA</a>
+        <a href="https://sarkari-jobs-fast.onrender.com/" target="_blank" rel="noopener">Sarkari Jobs Fast</a>
+        <a href="https://growglobalsocial.vercel.app/" target="_blank" rel="noopener">Grow Global Social</a>
+      </div>
+      <p class="copy-note">© 2026–2027 {{ site_name }}. Public media utility only — not affiliated with Meta, Google, TikTok, X, or Pinterest.</p>
+    </div>
+  </footer>
+
+  <button class="top-btn" id="topBtn" aria-label="Back to top">↑</button>
+
+  <script>
+    // PWA Service Worker & Install App Prompt
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
+    }
+
+    let deferredPrompt = null;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+    });
+
+    document.getElementById("installAppBtn").addEventListener("click", async () => {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        await deferredPrompt.userChoice;
+        deferredPrompt = null;
+      } else {
+        alert("App install karne ke liye Chrome menu (⋮) -> 'Add to Home screen' ya 'Install app' par tap karein!");
+      }
+    });
+
+    // English / Hindi Language Toggle
+    const I18N = {
+      en: {
+        langBtn: "हिंदी",
+        heroBadge: "⚡ 100% Free • Full HD / 4K • No Watermark • No Login",
+        step1: "1. Select Platform",
+        paste: "Paste",
+        downloadBtn: "Download HD ↓",
+        followTitle: "Follow @{{ ig_handle }} on Instagram",
+        followSub: "Support {{ site_name }} & get latest updates, tips & new tools!",
+        followBtn: "Follow Now ↗",
+        loaderWait: "Please wait a few seconds while we unlock direct HD links.",
+        recentTitle: "🕒 Recent Searches (Saved on your device)",
+        whyTitle: "Why Choose",
+        guidesTitle: "Quick Guides & Tips",
+        allPlatforms: "All Platforms",
+        pagesSupport: "Pages & Support"
+      },
+      hi: {
+        langBtn: "EN",
+        heroBadge: "⚡ 100% फ्री • फुल HD / 4K • बिना वॉटरमार्क • बिना लॉगिन",
+        step1: "1. प्लेटफॉर्म चुनें",
+        paste: "पेस्ट",
+        downloadBtn: "HD डाउनलोड करें ↓",
+        followTitle: "Instagram पर @{{ ig_handle }} को फॉलो करें",
+        followSub: "{{ site_name }} को सपोर्ट करें और नए अपडेट्स व टूल्स पाएं!",
+        followBtn: "फॉलो करें ↗",
+        loaderWait: "कृपया कुछ सेकंड रुकें, हम डायरेक्ट HD लिंक ला रहे हैं...",
+        recentTitle: "🕒 हाल की खोजें (आपके डिवाइस में सेव)",
+        whyTitle: "क्यों चुनें",
+        guidesTitle: "आसान गाइड और टिप्स",
+        allPlatforms: "सभी प्लेटफॉर्म",
+        pagesSupport: "पेज और सपोर्ट"
+      }
+    };
+
+    let currentLang = localStorage.getItem("sav_lang") || "en";
+    const langToggle = document.getElementById("langToggle");
+
+    function applyLang(lang) {
+      currentLang = lang;
+      localStorage.setItem("sav_lang", lang);
+      const dict = I18N[lang] || I18N.en;
+      langToggle.textContent = dict.langBtn;
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) el.textContent = dict[key];
+      });
+    }
+
+    langToggle.addEventListener("click", () => {
+      applyLang(currentLang === "en" ? "hi" : "en");
+    });
+
+    // Platform -> Sub-Features Configuration
+    const PLATFORMS = {
+      instagram: {
+        label: "Instagram",
+        features: [
+          { id: "Reels", icon: "🎬", label: "Reels", placeholder: "Paste Instagram Reels link here...", hint: "Download public Instagram Reels in 1080p HD MP4 with audio." },
+          { id: "Story", icon: "⭕", label: "Story Viewer", placeholder: "Enter @username or Story link...", hint: "Type a public @username or paste a Story link to view & save anonymously." },
+          { id: "DP", icon: "👤", label: "HD DP", placeholder: "Enter @username or Profile link...", hint: "Enter any public @username to view & download Full-Size HD Profile Picture." },
+          { id: "Audio", icon: "🎵", label: "Audio MP3", placeholder: "Paste Instagram Reel link for MP3...", hint: "Extract and save trending Instagram Reels music directly as MP3." },
+          { id: "Video", icon: "📹", label: "Video", placeholder: "Paste Instagram Video / IGTV link...", hint: "Save Instagram feed videos in original HD MP4 quality." },
+          { id: "Photo", icon: "🖼️", label: "Photo", placeholder: "Paste Instagram Photo post link...", hint: "Save crisp original-resolution Instagram photos." },
+          { id: "Carousel", icon: "📚", label: "Carousel", placeholder: "Paste multi-slide Carousel post link...", hint: "Download all photos & videos from a multi-slide Instagram post." },
+          { id: "Highlights", icon: "✨", label: "Highlights", placeholder: "Enter @username or Highlights link...", hint: "Save public Instagram Story Highlights in HD." }
+        ]
+      },
+      youtube: {
+        label: "YouTube",
+        features: [
+          { id: "YT Video", icon: "📺", label: "4K / HD Video", placeholder: "Paste YouTube video link (youtube.com / youtu.be)...", hint: "Download YouTube videos up to 4K / 1080p HD MP4." },
+          { id: "Shorts", icon: "⚡", label: "YT Shorts", placeholder: "Paste YouTube Shorts link...", hint: "Save vertical YouTube Shorts in crisp HD MP4." },
+          { id: "Audio MP3", icon: "🎧", label: "Audio MP3", placeholder: "Paste YouTube link to extract MP3...", hint: "Download clean YouTube audio tracks in MP3 format." },
+          { id: "Thumbnail", icon: "🖼️", label: "HD Thumbnail", placeholder: "Paste YouTube link for HD cover...", hint: "Grab the original full-resolution YouTube video thumbnail." }
+        ]
+      },
+      tiktok: {
+        label: "TikTok",
+        features: [
+          { id: "No Watermark", icon: "✨", label: "No Watermark", placeholder: "Paste TikTok video link...", hint: "Download clean TikTok HD MP4 videos without watermark." },
+          { id: "Audio MP3", icon: "🎵", label: "TikTok MP3", placeholder: "Paste TikTok link for sound MP3...", hint: "Save viral TikTok audio and sounds as MP3." },
+          { id: "Photo Slide", icon: "🖼️", label: "Slideshow", placeholder: "Paste TikTok photo slideshow link...", hint: "Save all HD photos from a TikTok slideshow." }
+        ]
+      },
+      facebook: {
+        label: "Facebook",
+        features: [
+          { id: "FB Video", icon: "📘", label: "FB Video HD", placeholder: "Paste public Facebook video link...", hint: "Download public Facebook videos in HD 1080p MP4." },
+          { id: "FB Reels", icon: "🎬", label: "FB Reels", placeholder: "Paste Facebook Reels link...", hint: "Save Facebook Reels fast with original audio." },
+          { id: "FB Story", icon: "⭕", label: "FB Story", placeholder: "Paste public Facebook Story link...", hint: "Save public Facebook Stories in HD." },
+          { id: "Audio MP3", icon: "🎵", label: "Audio MP3", placeholder: "Paste Facebook video link for MP3...", hint: "Extract MP3 audio from Facebook videos." }
+        ]
+      },
+      twitter: {
+        label: "X (Twitter)",
+        features: [
+          { id: "X Video", icon: "🎬", label: "X Video HD", placeholder: "Paste X / Twitter post link...", hint: "Save X (Twitter) videos in original HD MP4." },
+          { id: "GIF Saver", icon: "🎞️", label: "GIF Saver", placeholder: "Paste X / Twitter GIF link...", hint: "Download X / Twitter GIFs cleanly to your device." },
+          { id: "HD Photo", icon: "🖼️", label: "HD Photo", placeholder: "Paste X / Twitter photo tweet link...", hint: "Save full-resolution photos from X posts." }
+        ]
+      },
+      pinterest: {
+        label: "Pinterest",
+        features: [
+          { id: "Pin Video", icon: "📌", label: "Pin Video", placeholder: "Paste Pinterest video pin link (pin.it / pinterest.com)...", hint: "Download Pinterest video pins in HD MP4." },
+          { id: "HD Image", icon: "🖼️", label: "HD Image", placeholder: "Paste Pinterest image pin link...", hint: "Save original full-size Pinterest images." },
+          { id: "Idea Pin", icon: "💡", label: "Idea Pin", placeholder: "Paste Pinterest Idea Pin link...", hint: "Download videos & slides from Idea Pins." }
+        ]
+      },
+      other: {
+        label: "More Platforms",
+        features: [
+          { id: "Auto HD", icon: "🌐", label: "Auto Detect HD", placeholder: "Paste RuTube, Likee, Reddit, Threads or Snapchat link...", hint: "Supports 20+ platforms including RuTube, Likee, Reddit, Threads & more." },
+          { id: "Audio MP3", icon: "🎧", label: "Audio MP3", placeholder: "Paste any public video link for MP3...", hint: "Extract MP3 audio from any supported platform." }
+        ]
+      }
+    };
+
+    let currentPlatform = "{{ page.platform or 'instagram' }}";
+    let currentMode = "{{ page.mode or 'Reels' }}";
+
+    const platformBar = document.getElementById("platformBar");
+    const subFeatureGrid = document.getElementById("subFeatureGrid");
+    const subFeatureHeading = document.getElementById("subFeatureHeading");
+    const activePlatformTag = document.getElementById("activePlatformTag");
+    const activeModeTag = document.getElementById("activeModeTag");
+    const urlInput = document.getElementById("urlInput");
+    const modeHint = document.getElementById("modeHint");
+    const pasteBtn = document.getElementById("pasteBtn");
+    const downloadBtn = document.getElementById("downloadBtn");
+    const resultAnchor = document.getElementById("resultAnchor");
+    const loaderBox = document.getElementById("loaderBox");
+    const loaderText = document.getElementById("loaderText");
+    const errorBox = document.getElementById("errorBox");
+    const resultsHeader = document.getElementById("resultsHeader");
+    const resultsCountText = document.getElementById("resultsCountText");
+    const resultsGrid = document.getElementById("resultsGrid");
+
+    function selectPlatform(platKey, preferredMode = null) {
+      if (!PLATFORMS[platKey]) platKey = "instagram";
+      currentPlatform = platKey;
+      const conf = PLATFORMS[platKey];
+
+      platformBar.querySelectorAll(".plat-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.platform === platKey);
+      });
+
+      activePlatformTag.textContent = conf.label;
+      subFeatureHeading.textContent = `2. Choose ${conf.label} Feature`;
+
+      subFeatureGrid.innerHTML = "";
+      const chosenMode = (preferredMode && conf.features.some(f => f.id === preferredMode))
+        ? preferredMode
+        : conf.features[0].id;
+
+      conf.features.forEach(feat => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "mode-btn" + (feat.id === chosenMode ? " active" : "");
+        b.dataset.mode = feat.id;
+        b.innerHTML = `<span>${feat.icon}</span><span>${feat.label}</span>`;
+        b.addEventListener("click", () => selectMode(feat.id));
+        subFeatureGrid.appendChild(b);
+      });
+
+      selectMode(chosenMode);
+    }
+
+    function selectMode(modeId) {
+      const conf = PLATFORMS[currentPlatform];
+      const feat = conf.features.find(f => f.id === modeId) || conf.features[0];
+      currentMode = feat.id;
+      activeModeTag.textContent = feat.label;
+      urlInput.placeholder = feat.placeholder;
+      modeHint.textContent = feat.hint;
+
+      subFeatureGrid.querySelectorAll(".mode-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.mode === feat.id);
+      });
+    }
+
+    platformBar.querySelectorAll(".plat-btn").forEach(btn => {
+      btn.addEventListener("click", () => selectPlatform(btn.dataset.platform));
+    });
+
+    function autoDetectPlatform(val) {
+      const low = val.trim().toLowerCase();
+      if (!low) return;
+      if (low.includes("youtube.com/shorts")) return selectPlatform("youtube", "Shorts");
+      if (low.includes("youtube.com") || low.includes("youtu.be")) return selectPlatform("youtube", "YT Video");
+      if (low.includes("tiktok.com")) return selectPlatform("tiktok", "No Watermark");
+      if (low.includes("facebook.com/reel") || low.includes("fb.watch")) return selectPlatform("facebook", "FB Reels");
+      if (low.includes("facebook.com")) return selectPlatform("facebook", "FB Video");
+      if (low.includes("twitter.com") || low.includes("x.com")) return selectPlatform("twitter", "X Video");
+      if (low.includes("pinterest.com") || low.includes("pin.it")) return selectPlatform("pinterest", "Pin Video");
+      if (low.includes("instagram.com/stories")) return selectPlatform("instagram", "Story");
+      if (low.includes("instagram.com/reel")) return selectPlatform("instagram", "Reels");
+      if (low.includes("instagram.com")) return selectPlatform("instagram", "Reels");
+      if (low.startsWith("@")) return selectPlatform("instagram", "Story");
+    }
+
+    urlInput.addEventListener("input", () => {
+      if (urlInput.value.startsWith("http")) autoDetectPlatform(urlInput.value);
+    });
+
+    pasteBtn.addEventListener("click", async () => {
+      try {
+        const text = await navigator.clipboard.readText();
+        if (text) {
+          urlInput.value = text.trim();
+          autoDetectPlatform(urlInput.value);
+          urlInput.focus();
+        }
+      } catch {
+        urlInput.focus();
+      }
+    });
+
+    function scrollToResults() {
+      setTimeout(() => {
+        resultAnchor.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 90);
+    }
+
+    function saveRecent(query) {
+      try {
+        let list = JSON.parse(localStorage.getItem("sav_recent") || "[]");
+        list = [query, ...list.filter(x => x !== query)].slice(0, 6);
+        localStorage.setItem("sav_recent", JSON.stringify(list));
+        renderRecent();
+      } catch {}
+    }
+
+    function renderRecent() {
+      try {
+        const list = JSON.parse(localStorage.getItem("sav_recent") || "[]");
+        const box = document.getElementById("recentBox");
+        const container = document.getElementById("recentList");
+        if (!list.length) { box.style.display = "none"; return; }
+        box.style.display = "block";
+        container.innerHTML = "";
+        list.forEach(item => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "recent-chip";
+          btn.textContent = item;
+          btn.onclick = () => {
+            urlInput.value = item;
+            autoDetectPlatform(item);
+            startDownload();
+          };
+          container.appendChild(btn);
+        });
+      } catch {}
+    }
+
+    document.getElementById("clearHistoryBtn").addEventListener("click", () => {
+      localStorage.removeItem("sav_recent");
+      renderRecent();
+    });
+
+    document.getElementById("clearResBtn").addEventListener("click", () => {
+      resultsGrid.innerHTML = "";
+      resultsHeader.style.display = "none";
+      errorBox.style.display = "none";
+    });
+
+    async function startDownload() {
+      const rawVal = urlInput.value.trim();
+      if (!rawVal) {
+        errorBox.textContent = "Please paste a valid link or enter a public @username first.";
+        errorBox.style.display = "block";
+        scrollToResults();
+        return;
+      }
+
+      errorBox.style.display = "none";
+      resultsHeader.style.display = "none";
+      resultsGrid.innerHTML = "";
+      loaderBox.style.display = "block";
+      loaderText.textContent = (!rawVal.startsWith("http"))
+        ? `Loading @${rawVal.replace(/^@/, "")} ${currentMode}...`
+        : `Fetching ${PLATFORMS[currentPlatform].label} ${currentMode}...`;
+      downloadBtn.disabled = true;
+      downloadBtn.textContent = "Fetching HD...";
+
+      scrollToResults();
+
+      try {
+        const resp = await fetch("/api/download", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            url: rawVal,
+            platform: currentPlatform,
+            type: currentMode
+          })
+        });
+        const data = await resp.json();
+
+        loaderBox.style.display = "none";
+        downloadBtn.disabled = false;
+        downloadBtn.textContent = I18N[currentLang].downloadBtn;
+
+        if (!data.success || !data.media || !data.media.length) {
+          errorBox.textContent = data.error || "Media not found. Make sure the account/post is Public and the link is valid.";
+          errorBox.style.display = "block";
+          scrollToResults();
+          return;
+        }
+
+        saveRecent(rawVal);
+
+        const count = data.media.length;
+        resultsCountText.textContent = `✅ ${count} HD ${count === 1 ? "File" : "Files"} Ready`;
+        resultsHeader.style.display = "flex";
+        resultsGrid.classList.toggle("multi", count > 1);
+
+        data.media.forEach((item, idx) => {
+          const proxyUrl = `/api/proxy-download?url=${encodeURIComponent(item.url)}&type=${encodeURIComponent(item.type)}&platform=${encodeURIComponent(currentPlatform)}`;
+          const card = document.createElement("div");
+          card.className = "media-card";
+
+          let previewHtml = "";
+          if (item.type === "photo") {
+            previewHtml = `<img src="${item.thumb || item.url}" alt="HD Preview ${idx + 1}" loading="lazy" />`;
+          } else if (item.thumb) {
+            previewHtml = `<img src="${item.thumb}" alt="Video Preview ${idx + 1}" loading="lazy" />`;
+          } else {
+            previewHtml = `<video src="${item.url}" controls playsinline preload="metadata"></video>`;
+          }
+
+          const thumbLink = item.thumb
+            ? `<a class="act-btn" href="/api/proxy-download?url=${encodeURIComponent(item.thumb)}&type=photo&platform=${encodeURIComponent(currentPlatform)}">🖼️ Thumb</a>`
+            : `<span class="act-btn" style="opacity:0.45; cursor:default;">🖼️ Thumb</span>`;
+
+          card.innerHTML = `
+            <div class="media-preview">
+              <span class="media-badge">${item.label || "HD Media"}</span>
+              ${previewHtml}
+            </div>
+            ${item.title ? `<div class="media-title">${item.title}</div>` : ""}
+            <a class="btn-download-main" href="${proxyUrl}">↓ Download ${item.type === "audio" ? "MP3" : "HD"}</a>
+            <div class="card-actions">
+              ${thumbLink}
+              <a class="act-btn" href="${item.url}" target="_blank" rel="noopener">Open ↗</a>
+              <button type="button" class="act-btn copy-link-btn" data-link="${item.url}">📋 Copy</button>
+            </div>
+          `;
+          resultsGrid.appendChild(card);
+        });
+
+        resultsGrid.querySelectorAll(".copy-link-btn").forEach(btn => {
+          btn.addEventListener("click", async () => {
+            try {
+              await navigator.clipboard.writeText(btn.dataset.link);
+              const old = btn.textContent;
+              btn.textContent = "✓ Copied";
+              setTimeout(() => btn.textContent = old, 1500);
+            } catch {}
+          });
+        });
+
+        scrollToResults();
+
+      } catch (err) {
+        loaderBox.style.display = "none";
+        downloadBtn.disabled = false;
+        downloadBtn.textContent = I18N[currentLang].downloadBtn;
+        errorBox.textContent = "Network error. Please check your internet connection and try again.";
+        errorBox.style.display = "block";
+        scrollToResults();
+      }
+    }
+
+    downloadBtn.addEventListener("click", startDownload);
+    urlInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") startDownload();
+    });
+
+    document.getElementById("shareBtn").addEventListener("click", async () => {
+      const shareData = { title: document.title, url: window.location.href };
+      if (navigator.share) {
+        try { await navigator.share(shareData); } catch {}
+      } else {
+        try {
+          await navigator.clipboard.writeText(window.location.href);
+          alert("Website link copied!");
+        } catch {}
+      }
+    });
+
+    const menuToggle = document.getElementById("menuToggle");
+    const mobileDrawer = document.getElementById("mobileDrawer");
+    menuToggle.addEventListener("click", () => {
+      mobileDrawer.classList.toggle("open");
+    });
+
+    const topBtn = document.getElementById("topBtn");
+    window.addEventListener("scroll", () => {
+      topBtn.style.display = window.scrollY > 320 ? "flex" : "none";
+    });
+    topBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+
+    selectPlatform(currentPlatform, currentMode);
+    applyLang(currentLang);
+    renderRecent();
+  </script>
+</body>
+</html>
