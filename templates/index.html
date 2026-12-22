@@ -389,7 +389,39 @@
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .extra-platforms {
+      display: none;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
       margin-bottom: 14px;
+      padding-top: 2px;
+    }
+
+    .extra-platforms.open {
+      display: grid;
+    }
+
+    .more-toggle-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 8px;
+      border-radius: 13px;
+      border: 1px dashed rgba(56, 189, 248, 0.55);
+      background: rgba(56, 189, 248, 0.08);
+      color: #38bdf8;
+      font-size: 0.85rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .more-toggle-btn:hover {
+      background: rgba(56, 189, 248, 0.16);
     }
 
     .plat-btn {
@@ -905,7 +937,8 @@
       .desktop-nav { display: flex; }
       .menu-btn { display: none; }
       .tool-card { padding: 24px; }
-      .platform-grid { grid-template-columns: repeat(4, 1fr); }
+      .platform-grid { grid-template-columns: repeat(3, 1fr); }
+      .extra-platforms { grid-template-columns: repeat(3, 1fr); }
       .sub-grid { grid-template-columns: repeat(4, 1fr); }
       .results-grid.multi { grid-template-columns: repeat(2, 1fr); }
     }
@@ -992,18 +1025,23 @@
         <span id="activePlatformTag" style="color:#ec4899;">Instagram</span>
       </div>
 
-      <div class="platform-grid" id="platformBar">
-        <button type="button" class="plat-btn" data-platform="instagram">📸 Instagram</button>
-        <button type="button" class="plat-btn" data-platform="snapchat">👻 Snapchat</button>
-        <button type="button" class="plat-btn" data-platform="youtube">▶️ YouTube</button>
-        <button type="button" class="plat-btn" data-platform="tiktok">🎵 TikTok</button>
-        <button type="button" class="plat-btn" data-platform="facebook">📘 Facebook</button>
-        <button type="button" class="plat-btn" data-platform="twitter">𝕏 X / Twitter</button>
-        <button type="button" class="plat-btn" data-platform="threads">🧵 Threads</button>
-        <button type="button" class="plat-btn" data-platform="reddit">🤖 Reddit</button>
-        <button type="button" class="plat-btn" data-platform="pinterest">📌 Pinterest</button>
-        <button type="button" class="plat-btn" data-platform="linkedin">💼 LinkedIn</button>
-        <button type="button" class="plat-btn" data-platform="other">🌐 More Apps</button>
+      <div id="platformBar">
+        <div class="platform-grid">
+          <button type="button" class="plat-btn" data-platform="instagram">📸 Instagram</button>
+          <button type="button" class="plat-btn" data-platform="youtube">▶️ YouTube</button>
+          <button type="button" class="plat-btn" data-platform="snapchat">👻 Snapchat</button>
+          <button type="button" class="plat-btn" data-platform="tiktok">🎵 TikTok</button>
+          <button type="button" class="plat-btn" data-platform="facebook">📘 Facebook</button>
+          <button type="button" class="more-toggle-btn" id="morePlatToggle">➕ More Platforms ▾</button>
+        </div>
+        <div class="extra-platforms" id="extraPlatforms">
+          <button type="button" class="plat-btn" data-platform="twitter">𝕏 X / Twitter</button>
+          <button type="button" class="plat-btn" data-platform="threads">🧵 Threads</button>
+          <button type="button" class="plat-btn" data-platform="reddit">🤖 Reddit</button>
+          <button type="button" class="plat-btn" data-platform="pinterest">📌 Pinterest</button>
+          <button type="button" class="plat-btn" data-platform="linkedin">💼 LinkedIn</button>
+          <button type="button" class="plat-btn" data-platform="other">🌐 More Apps</button>
+        </div>
       </div>
 
       <div class="subfeatures-panel">
@@ -1269,7 +1307,7 @@
       tiktok: {
         label: "TikTok",
         features: [
-          { id: "No Watermark", icon: "✨", label: "No Watermark", placeholder: "Paste TikTok video link...", hint: "Download clean TikTok HD MP4 videos without watermark." },
+          { id: "No Watermark", icon: "✨", label: "Reels / No WM", placeholder: "Paste TikTok video link...", hint: "Download clean TikTok HD MP4 videos without watermark." },
           { id: "TikTok Story", icon: "⭕", label: "Story / @User", placeholder: "Paste TikTok Story link or @username...", hint: "Download public TikTok Stories by link or @username." },
           { id: "Audio MP3", icon: "🎵", label: "TikTok MP3", placeholder: "Paste TikTok link for sound MP3...", hint: "Save viral TikTok audio and sounds as MP3." },
           { id: "Photo Slide", icon: "🖼️", label: "Slideshow", placeholder: "Paste TikTok photo slideshow link...", hint: "Save all HD photos from a TikTok slideshow." }
@@ -1394,6 +1432,27 @@
         btn.classList.toggle("active", btn.dataset.mode === feat.id);
       });
     }
+
+    const morePlatToggle = document.getElementById("morePlatToggle");
+    const extraPlatforms = document.getElementById("extraPlatforms");
+    const EXTRA_PLAT_KEYS = ["twitter", "threads", "reddit", "pinterest", "linkedin", "other"];
+
+    function setExtraPlatformsOpen(isOpen) {
+      extraPlatforms.classList.toggle("open", isOpen);
+      morePlatToggle.textContent = isOpen ? "➖ Hide Platforms ▴" : "➕ More Platforms ▾";
+    }
+
+    morePlatToggle.addEventListener("click", () => {
+      setExtraPlatformsOpen(!extraPlatforms.classList.contains("open"));
+    });
+
+    const _origSelectPlatform = selectPlatform;
+    selectPlatform = function(platKey, preferredMode = null) {
+      if (EXTRA_PLAT_KEYS.includes(platKey)) {
+        setExtraPlatformsOpen(true);
+      }
+      _origSelectPlatform(platKey, preferredMode);
+    };
 
     platformBar.querySelectorAll(".plat-btn").forEach(btn => {
       btn.addEventListener("click", () => selectPlatform(btn.dataset.platform));
