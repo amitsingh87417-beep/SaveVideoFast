@@ -955,6 +955,10 @@
       <a class="drawer-link" href="/tiktok-downloader">🎵 TikTok HD</a>
       <a class="drawer-link" href="/facebook-downloader">📘 Facebook HD</a>
       <a class="drawer-link" href="/twitter-downloader">𝕏 X / Twitter</a>
+      <a class="drawer-link" href="/snapchat-downloader">👻 Snapchat</a>
+      <a class="drawer-link" href="/threads-downloader">🧵 Threads</a>
+      <a class="drawer-link" href="/reddit-downloader">🤖 Reddit HD</a>
+      <a class="drawer-link" href="/linkedin-downloader">💼 LinkedIn</a>
       <a class="drawer-link" href="/pinterest-downloader">📌 Pinterest</a>
       <a class="drawer-link" href="/audio-mp3">🎧 Audio MP3</a>
     </div>
@@ -990,11 +994,15 @@
 
       <div class="platform-grid" id="platformBar">
         <button type="button" class="plat-btn" data-platform="instagram">📸 Instagram</button>
+        <button type="button" class="plat-btn" data-platform="snapchat">👻 Snapchat</button>
         <button type="button" class="plat-btn" data-platform="youtube">▶️ YouTube</button>
         <button type="button" class="plat-btn" data-platform="tiktok">🎵 TikTok</button>
         <button type="button" class="plat-btn" data-platform="facebook">📘 Facebook</button>
         <button type="button" class="plat-btn" data-platform="twitter">𝕏 X / Twitter</button>
+        <button type="button" class="plat-btn" data-platform="threads">🧵 Threads</button>
+        <button type="button" class="plat-btn" data-platform="reddit">🤖 Reddit</button>
         <button type="button" class="plat-btn" data-platform="pinterest">📌 Pinterest</button>
+        <button type="button" class="plat-btn" data-platform="linkedin">💼 LinkedIn</button>
         <button type="button" class="plat-btn" data-platform="other">🌐 More Apps</button>
       </div>
 
@@ -1127,6 +1135,10 @@
         <a href="/tiktok-downloader">TikTok</a>
         <a href="/facebook-downloader">Facebook</a>
         <a href="/twitter-downloader">X / Twitter</a>
+        <a href="/snapchat-downloader">Snapchat</a>
+        <a href="/threads-downloader">Threads</a>
+        <a href="/reddit-downloader">Reddit</a>
+        <a href="/linkedin-downloader">LinkedIn</a>
         <a href="/pinterest-downloader">Pinterest</a>
         <a href="/audio-mp3">Audio MP3</a>
       </div>
@@ -1245,12 +1257,45 @@
           { id: "Thumbnail", icon: "🖼️", label: "HD Thumbnail", placeholder: "Paste YouTube link for HD cover...", hint: "Grab the original full-resolution YouTube video thumbnail." }
         ]
       },
+      snapchat: {
+        label: "Snapchat",
+        features: [
+          { id: "Snap Story", icon: "⭕", label: "Story Viewer", placeholder: "Enter @username or Snapchat Story link...", hint: "Type a public Snapchat @username or paste a Story link to view & save HD." },
+          { id: "Spotlight", icon: "🎬", label: "Spotlight HD", placeholder: "Paste Snapchat Spotlight video link...", hint: "Download Snapchat Spotlight videos in crisp HD MP4 without watermark." },
+          { id: "Snap Video", icon: "📹", label: "HD Video", placeholder: "Paste any public Snapchat video link...", hint: "Save public Snapchat videos directly to your phone or PC." },
+          { id: "Snap Photo", icon: "🖼️", label: "HD Photo", placeholder: "Paste Snapchat photo / snap link...", hint: "Save original full-resolution Snapchat images." }
+        ]
+      },
       tiktok: {
         label: "TikTok",
         features: [
           { id: "No Watermark", icon: "✨", label: "No Watermark", placeholder: "Paste TikTok video link...", hint: "Download clean TikTok HD MP4 videos without watermark." },
+          { id: "TikTok Story", icon: "⭕", label: "Story / @User", placeholder: "Paste TikTok Story link or @username...", hint: "Download public TikTok Stories by link or @username." },
           { id: "Audio MP3", icon: "🎵", label: "TikTok MP3", placeholder: "Paste TikTok link for sound MP3...", hint: "Save viral TikTok audio and sounds as MP3." },
           { id: "Photo Slide", icon: "🖼️", label: "Slideshow", placeholder: "Paste TikTok photo slideshow link...", hint: "Save all HD photos from a TikTok slideshow." }
+        ]
+      },
+      threads: {
+        label: "Threads",
+        features: [
+          { id: "Threads Video", icon: "🎬", label: "HD Video", placeholder: "Paste Meta Threads video link...", hint: "Download public Threads videos in original HD MP4." },
+          { id: "Threads Photo", icon: "🖼️", label: "HD Photo", placeholder: "Paste Threads photo post link...", hint: "Save crisp original-resolution Threads photos." },
+          { id: "Audio MP3", icon: "🎵", label: "Voice / MP3", placeholder: "Paste Threads voice or video link...", hint: "Extract audio from Threads posts as MP3." }
+        ]
+      },
+      reddit: {
+        label: "Reddit",
+        features: [
+          { id: "Reddit Video", icon: "🎬", label: "Video + Audio", placeholder: "Paste Reddit video post link...", hint: "Download Reddit videos with sound in HD MP4." },
+          { id: "Reddit GIF", icon: "🎞️", label: "GIF Saver", placeholder: "Paste Reddit GIF post link...", hint: "Save Reddit GIFs cleanly to your device." },
+          { id: "HD Photo", icon: "🖼️", label: "HD Image", placeholder: "Paste Reddit image post link...", hint: "Save full-size Reddit images." }
+        ]
+      },
+      linkedin: {
+        label: "LinkedIn",
+        features: [
+          { id: "LinkedIn Video", icon: "🎬", label: "HD Video", placeholder: "Paste public LinkedIn video link...", hint: "Download public LinkedIn videos in original HD MP4." },
+          { id: "HD Photo", icon: "🖼️", label: "Post Image", placeholder: "Paste public LinkedIn post link...", hint: "Save high-resolution images from LinkedIn posts." }
         ]
       },
       facebook: {
@@ -1363,6 +1408,11 @@
       if (low.includes("facebook.com/reel") || low.includes("fb.watch")) return selectPlatform("facebook", "FB Reels");
       if (low.includes("facebook.com")) return selectPlatform("facebook", "FB Video");
       if (low.includes("twitter.com") || low.includes("x.com")) return selectPlatform("twitter", "X Video");
+      if (low.includes("snapchat.com/spotlight")) return selectPlatform("snapchat", "Spotlight");
+      if (low.includes("snapchat.com")) return selectPlatform("snapchat", "Snap Story");
+      if (low.includes("threads.net") || low.includes("threads.com")) return selectPlatform("threads", "Threads Video");
+      if (low.includes("reddit.com") || low.includes("redd.it")) return selectPlatform("reddit", "Reddit Video");
+      if (low.includes("linkedin.com")) return selectPlatform("linkedin", "LinkedIn Video");
       if (low.includes("pinterest.com") || low.includes("pin.it")) return selectPlatform("pinterest", "Pin Video");
       if (low.includes("instagram.com/stories")) return selectPlatform("instagram", "Story");
       if (low.includes("instagram.com/reel")) return selectPlatform("instagram", "Reels");
