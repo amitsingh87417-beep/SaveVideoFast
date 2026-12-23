@@ -1267,6 +1267,7 @@
         const key = el.getAttribute("data-i18n");
         if (dict[key]) el.textContent = dict[key];
       });
+      if (typeof updatePasteClearBtn === "function") updatePasteClearBtn();
     }
 
     langToggle.addEventListener("click", () => {
@@ -1417,8 +1418,10 @@
         b.innerHTML = `<span>${feat.icon}</span><span>${feat.label}</span>`;
         b.addEventListener("click", () => {
           selectMode(feat.id);
-          const inp = document.querySelector(".input-box");
-          if (inp) inp.scrollIntoView({ behavior: "smooth", block: "center" });
+          if (window.innerWidth <= 768) {
+            const inp = document.querySelector(".input-box");
+            if (inp) inp.scrollIntoView({ behavior: "smooth", block: "center" });
+          }
         });
         subFeatureGrid.appendChild(b);
       });
@@ -1463,9 +1466,11 @@
     platformBar.querySelectorAll(".plat-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         selectPlatform(btn.dataset.platform);
-        const panel = document.querySelector(".subfeatures-panel");
-        if (panel) {
-          setTimeout(() => panel.scrollIntoView({ behavior: "smooth", block: "start" }), 60);
+        if (window.innerWidth <= 768) {
+          const panel = document.querySelector(".subfeatures-panel");
+          if (panel) {
+            setTimeout(() => panel.scrollIntoView({ behavior: "smooth", block: "start" }), 60);
+          }
         }
       });
     });
@@ -1491,15 +1496,32 @@
       if (low.startsWith("@")) return selectPlatform("instagram", "Story");
     }
 
+    function updatePasteClearBtn() {
+      const hasVal = urlInput.value.trim().length > 0;
+      if (hasVal) {
+        pasteBtn.textContent = currentLang === "hi" ? "साफ़ करें" : "Clear";
+      } else {
+        pasteBtn.textContent = (I18N[currentLang] && I18N[currentLang].paste) || "Paste";
+      }
+    }
+
     urlInput.addEventListener("input", () => {
+      updatePasteClearBtn();
       if (urlInput.value.startsWith("http")) autoDetectPlatform(urlInput.value);
     });
 
     pasteBtn.addEventListener("click", async () => {
+      if (urlInput.value.trim().length > 0) {
+        urlInput.value = "";
+        updatePasteClearBtn();
+        urlInput.focus();
+        return;
+      }
       try {
         const text = await navigator.clipboard.readText();
         if (text) {
           urlInput.value = text.trim();
+          updatePasteClearBtn();
           autoDetectPlatform(urlInput.value);
           urlInput.focus();
         }
@@ -1538,6 +1560,7 @@
           btn.textContent = item;
           btn.onclick = () => {
             urlInput.value = item;
+            updatePasteClearBtn();
             autoDetectPlatform(item);
             startDownload();
           };
