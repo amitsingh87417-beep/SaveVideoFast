@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://savevideofast.onrender.com/sitemap.xml
